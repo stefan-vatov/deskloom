@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "RestoreReport.js" as RestoreReport
 
@@ -86,19 +87,19 @@ Panel {
   property bool startupRecoveryAttempted: false
   property bool startupRecoveryTimedOut: false
 
-  readonly property string pluginVersion: "0.4.0-dev.5"
-  readonly property string helperVersion: "0.4.0-dev.2"
-  readonly property string helperSourceCommit: "1be72d8291f0b6af6212b180687eb3a8c037612a"
+  readonly property string pluginVersion: "0.4.0-dev.6"
+  readonly property string helperVersion: "0.4.0-dev.3"
+  readonly property string helperSourceCommit: "cb5315bc1d15912463dc683f3008731478e939df"
   readonly property string reportScreenName: root.QsWindow.window && root.QsWindow.window.screen
     ? String(root.QsWindow.window.screen.name) : ""
   readonly property bool startOnLogin: setting("startOnLogin", false) === true
   readonly property string defaultPreset: String(setting("defaultPreset", "") || "")
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.55)
-  readonly property color surface: Color.popups.background
-  readonly property color accent: Color.accent
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color surface: Commons.Color.popups.background
+  readonly property color accent: Commons.Color.accent
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
 
   function reportingStatus() {
     var report = restoreReportPopup.report

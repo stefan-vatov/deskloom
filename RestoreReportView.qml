@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "RestoreReport.js" as ReportModel
 
@@ -10,7 +11,7 @@ Column {
   property var report: null
   property real maxListHeight: Style.space(300)
   property string fontFamily: Style.font.family
-  property color canvasColor: Color.popups.background
+  property color canvasColor: Commons.Color.popups.background
   readonly property real headerHeight: heading.implicitHeight + spacing
   readonly property var summaryEntries: {
     if (!root.report || !root.report.counts) return []
@@ -53,8 +54,8 @@ Column {
       case "launched": return readableTone("#a6e3a1")
       case "moved": return readableTone("#f9e2af")
       case "skipped": return readableTone("#cba6f7")
-      case "failed": return readableTone(Color.urgent)
-      default: return readableTone(Color.foreground)
+      case "failed": return readableTone(Commons.Color.urgent)
+      default: return readableTone(Commons.Color.foreground)
     }
   }
   function badgeFill(ink: color): color {
@@ -66,7 +67,7 @@ Column {
     id: badge
     property alias label: badgeLabel.text
     property string labelObjectName: ""
-    property color ink: Color.foreground
+    property color ink: Commons.Color.foreground
     implicitWidth: badgeLabel.implicitWidth + Style.space(14)
     implicitHeight: badgeLabel.implicitHeight + Style.space(8)
     radius: Style.cornerRadius
@@ -96,7 +97,7 @@ Column {
       width: Math.max(0, parent.width - closeButton.width - parent.spacing)
       text: root.report ? root.report.title : "Report unavailable"
       textFormat: Text.PlainText
-      color: root.report && root.report.hasIssues ? Color.urgent : Color.foreground
+      color: root.report && root.report.hasIssues ? Commons.Color.urgent : Commons.Color.foreground
       font.family: root.fontFamily
       font.pixelSize: Style.font.subtitle
       font.bold: true
@@ -133,7 +134,7 @@ Column {
         visible: text.length > 0
         text: root.report ? root.report.session : ""
         textFormat: Text.PlainText
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: root.fontFamily
         font.pixelSize: Style.font.body
         wrapMode: Text.Wrap
@@ -143,7 +144,7 @@ Column {
         visible: root.summaryEntries.length === 0
         text: root.report ? root.report.summary : "No restore report is available."
         textFormat: Text.PlainText
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: root.fontFamily
         font.pixelSize: Style.font.body
         wrapMode: Text.Wrap
@@ -170,7 +171,7 @@ Column {
         visible: text.length > 0
         text: root.report ? root.report.detail : ""
         textFormat: Text.PlainText
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: root.fontFamily
         font.pixelSize: Style.font.caption
         wrapMode: Text.Wrap
@@ -189,7 +190,7 @@ Column {
               width: parent.width
               text: parent.modelData.label
               textFormat: Text.PlainText
-              color: Color.foreground
+              color: Commons.Color.foreground
               font.family: root.fontFamily
               font.pixelSize: Style.font.body
               font.bold: true
@@ -209,7 +210,7 @@ Column {
                   width: parent.width
                   text: parent.modelData.title
                   textFormat: Text.PlainText
-                  color: Color.foreground
+                  color: Commons.Color.foreground
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.body
                   wrapMode: Text.Wrap
@@ -230,7 +231,7 @@ Column {
                     anchors.verticalCenter: parent.verticalCenter
                     text: windowRow.modelData.className
                     textFormat: Text.PlainText
-                    color: Color.foreground
+                    color: Commons.Color.foreground
                     font.family: root.fontFamily
                     font.pixelSize: Style.font.caption
                     elide: Text.ElideRight
@@ -241,7 +242,7 @@ Column {
                   visible: text.length > 0
                   text: parent.modelData.message
                   textFormat: Text.PlainText
-                  color: Color.foreground
+                  color: Commons.Color.foreground
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.caption
                   wrapMode: Text.Wrap

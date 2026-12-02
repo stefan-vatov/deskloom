@@ -2,7 +2,7 @@ import QtQuick
 import QtTest
 import Quickshell
 import Quickshell.Io
-import qs.Commons
+import qs.Commons as Commons
 import "production" as Production
 
 // Multi-instance smoke scenario: two independently identified production
@@ -25,10 +25,10 @@ ShellRoot {
   TestCase { id: probes; when: false }
   QtObject {
     id: fakeBarA
-    property string fontFamily: Style.font.family
-    property color foreground: Color.foreground
-    property color barForeground: Color.foreground
-    property color urgent: Color.urgent
+    property string fontFamily: Commons.Style.font.family
+    property color foreground: Commons.Color.foreground
+    property color barForeground: Commons.Color.foreground
+    property color urgent: Commons.Color.urgent
     property bool vertical: false
     property bool foregroundAnimationEnabled: false
     property int barSize: 32
@@ -37,10 +37,10 @@ ShellRoot {
   }
   QtObject {
     id: fakeBarB
-    property string fontFamily: Style.font.family
-    property color foreground: Color.foreground
-    property color barForeground: Color.foreground
-    property color urgent: Color.urgent
+    property string fontFamily: Commons.Style.font.family
+    property color foreground: Commons.Color.foreground
+    property color barForeground: Commons.Color.foreground
+    property color urgent: Commons.Color.urgent
     property bool vertical: false
     property bool foregroundAnimationEnabled: false
     property int barSize: 32

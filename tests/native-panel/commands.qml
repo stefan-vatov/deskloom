@@ -1,15 +1,15 @@
 import QtQuick
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 import "production" as Production
 
 ShellRoot {
   QtObject {
     id: fakeBar
-    property string fontFamily: Style.font.family
-    property color foreground: Color.foreground
-    property color barForeground: Color.foreground
-    property color urgent: Color.urgent
+    property string fontFamily: Commons.Style.font.family
+    property color foreground: Commons.Color.foreground
+    property color barForeground: Commons.Color.foreground
+    property color urgent: Commons.Color.urgent
     property bool vertical: false
     property bool foregroundAnimationEnabled: false
     property int barSize: 32

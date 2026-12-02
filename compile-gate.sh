@@ -146,17 +146,18 @@ cat > "$probe/shell.qml" <<EOF
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import "production" as Production
 Window {
   id: gate
   width: 800; height: 900; visible: true
-  color: Color.background
+  color: Commons.Color.background
   QtObject {
     id: fakeBar
     property string fontFamily: Style.font.family
-    property color foreground: Color.foreground
-    property color barForeground: Color.foreground
-    property color urgent: Color.urgent
+    property color foreground: Commons.Color.foreground
+    property color barForeground: Commons.Color.foreground
+    property color urgent: Commons.Color.urgent
     property bool vertical: false
     property bool foregroundAnimationEnabled: false
     property int barSize: 32

@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Qualified Omarchy theme colors so Qt loads the correct color singleton.
+- Deskloom now requires Hyprloom 0.4.0-dev.3, which resolves native app
+  launchers from installed desktop entries and fixes replacement recovery.
 - Updated the pinned Hyprloom helper to restore saved workspaces and monitors
   on Lua-configured Hyprland, including workspaces absent just after login.
 

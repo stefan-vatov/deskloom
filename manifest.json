@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "thethracian.deskloom",
   "name": "Deskloom",
-  "version": "0.4.0-dev.5",
+  "version": "0.4.0-dev.6",
   "author": "Thethracian",
   "license": "MIT",
   "description": "Named Hyprland workspace snapshots with a small Omarchy bar panel.",
@@ -11,7 +11,7 @@
   ],
   "keepLoaded": true,
   "entryPoints": {
-    "barWidget": "runtime/40c0805c6d986916600ab86d18da552bd116591bf2b22d187b9f9ba7720080f2/Panel.qml"
+    "barWidget": "runtime/a9dbe0581cef487149705710776ebd64b6bd90a5c2e7452c7e01a538bb7d9127/Panel.qml"
   },
   "barWidget": {
     "displayName": "Deskloom",

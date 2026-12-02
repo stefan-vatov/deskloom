@@ -11,6 +11,8 @@ if (JSON.stringify(args) === JSON.stringify(['clients', '-j'])) {
   console.log('str: dwindle\nset: true');
 } else if (JSON.stringify(args) === JSON.stringify(['-j', 'getoption', 'decoration:rounding'])) {
   console.log(JSON.stringify({ int: 0 }));
+} else if (JSON.stringify(args) === JSON.stringify(['-j', 'getoption', 'animations:enabled'])) {
+  console.log(JSON.stringify({ bool: true }));
 } else if (JSON.stringify(args) === JSON.stringify(['-j', 'getoption', 'general:gaps_out'])) {
   console.log(JSON.stringify({ custom: '10 10 10 10' }));
 } else {

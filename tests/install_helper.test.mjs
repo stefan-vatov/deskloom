@@ -34,6 +34,7 @@ function fixture(t) {
   const marker = path.join(home, ".local/bin/.hyprloom.sha256");
   const calls = path.join(root, "cargo.jsonl");
   const denied = path.join(root, "forbidden");
+  fs.writeFileSync(path.join(bin, "rustc"), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
   for (const command of ["omarchy-pkg-aur-add", "yay", "pacman", "sudo"])
     fs.writeFileSync(path.join(bin, command), `#!/bin/sh\necho ${command} >> '${denied}'\nexit 1\n`, { mode: 0o755 });
   fs.writeFileSync(path.join(bin, "cargo"), `#!/bin/sh
@@ -221,6 +222,7 @@ test("a checkout changed during compilation is not installed", t => {
 
 test("missing build prerequisites are explained without installing packages", t => {
   const f = fixture(t);
+  fs.unlinkSync(path.join(f.bin, "rustc"));
   const result = f.run({ PATH: f.bin });
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /rustc is required/);
